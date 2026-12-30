@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zarina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --pink: #ff5c9c; --violet: #c084fc; --text: #f8e8f2; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh; overflow: hidden; color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      background: radial-gradient(circle at 50% 42%, #1c0829 0%, #10051b 48%, #0b0414 100%);
+      display: grid; place-items: center; position: relative;
+    }
+    .aura-ring {
+      position: fixed; top: 50%; left: 50%; width: min(72vw, 340px); height: min(72vw, 340px);
+      border-radius: 9999px; border: 1px solid rgba(255, 92, 156, 0.32);
+      box-shadow: 0 0 40px rgba(255, 92, 156, 0.14), inset 0 0 40px rgba(192, 132, 252, 0.1);
+      pointer-events: none; animation: auraRing 4.8s ease-out infinite;
+    }
+    .aura-ring.delay { animation-delay: 2.4s; }
+    @keyframes auraRing {
+      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.45; }
+      70% { opacity: 0.12; }
+      100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
+    }
+    .code-flower {
+      position: fixed; font-size: 12px; color: rgba(255, 166, 206, 0.55);
+      pointer-events: none; animation: sway 5s ease-in-out infinite; text-align: center; line-height: 1.25;
+    }
+    .code-flower span { display: block; font-size: 9px; color: rgba(192, 132, 252, 0.65); letter-spacing: 0.06em; }
+    .cf-tl { top: 18px; left: 16px; }
+    .cf-tr { top: 18px; right: 16px; animation-delay: -1.4s; }
+    .cf-bl { bottom: 18px; left: 16px; animation-delay: -2.6s; }
+    .cf-br { bottom: 18px; right: 16px; animation-delay: -3.8s; }
+    @keyframes sway { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+    .music-bar {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+      display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(16, 5, 27, 0.72); border: 1px solid rgba(255, 130, 182, 0.35); font-size: 11px;
+    }
+    .music-bar a { color: #ff9bc9; text-decoration: none; }
+    .page {
+      position: relative; z-index: 3; width: min(92vw, 460px); text-align: center;
+      display: none; flex-direction: column; align-items: center; gap: 28px; animation: fadeIn 0.7s ease forwards;
+    }
+    .page.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .name-code {
+      font-size: clamp(1.35rem, 5vw, 1.9rem); letter-spacing: 0.35em; text-transform: lowercase;
+      color: rgba(235, 215, 255, 0.42); text-shadow: 0 0 14px rgba(192, 132, 252, 0.42), 0 0 32px rgba(255, 92, 156, 0.22);
+    }
+    .love-title {
+      font-family: 'Great Vibes', cursive; font-size: clamp(2.8rem, 11vw, 4.3rem); color: #ffd1e6;
+      text-shadow: 0 0 18px rgba(255, 92, 156, 0.78), 0 0 42px rgba(255, 92, 156, 0.45);
+      animation: heartbeatGlow 3.2s ease-in-out infinite;
+    }
+    @keyframes heartbeatGlow {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      14% { transform: scale(1.035); filter: brightness(1.14); }
+      28% { transform: scale(1); filter: brightness(1); }
+      42% { transform: scale(1.022); filter: brightness(1.09); }
+      65% { transform: scale(1); filter: brightness(1); }
+    }
+    .heart-btn {
+      display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px;
+      border: 1px solid rgba(255, 130, 182, 0.45); background: rgba(255, 92, 156, 0.14); color: #fff;
+      font-family: inherit; font-size: 0.95rem; cursor: pointer; backdrop-filter: blur(10px);
+      box-shadow: 0 0 24px rgba(255, 92, 156, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .heart-btn.small { font-size: 0.78rem; padding: 8px 16px; opacity: 0.9; }
+    .avatar-heart {
+      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 30% 30%, #ff9ac2, #e11d74);
+      box-shadow: 0 0 14px rgba(255, 92, 156, 0.8); font-size: 14px;
+    }
+    .story p {
+      font-size: clamp(1rem, 4.2vw, 1.22rem); line-height: 1.9; opacity: 0;
+      transform: translateY(10px); transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .story p.show { opacity: 1; transform: translateY(0); }
+    .story .final { margin-top: 8px; font-family: 'Great Vibes', cursive; font-size: clamp(2.1rem, 8vw, 3rem); color: #ff9bc9; }
+    .float-heart { position: fixed; pointer-events: none; color: rgba(255, 110, 170, 0.85); animation: rise 1.6s ease-out forwards; z-index: 5; }
+    @keyframes rise { from { transform: translate(-50%, -50%) scale(0.7); opacity: 1; } to { transform: translate(-50%, -140px) scale(1.45); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="music-bar">
+    <span>♪ Fall in love</span>
+    <a href="https://www.youtube.com/watch?v=mEviLg29I1E" target="_blank" rel="noopener">YouTube’da och</a>
+  </div>
+
+  <div class="aura-ring"></div>
+  <div class="aura-ring delay"></div>
+
+  <div class="code-flower cf-tl">{✿}<span>seni sevaman</span></div>
+  <div class="code-flower cf-tr">(❀)<span>seni sevaman</span></div>
+  <div class="code-flower cf-bl">[♥]<span>seni sevaman</span></div>
+  <div class="code-flower cf-br">&lt;✿&gt;<span>seni sevaman</span></div>
+
+  <section class="page active" id="p1">
+    <div class="name-code">zarina</div>
+    <button class="heart-btn" onclick="go('p2')">
+      <span class="avatar-heart">♥</span>
+      <span>Keyingi sahifa</span>
+    </button>
+  </section>
+
+  <section class="page" id="p2">
+    <h1 class="love-title">Men seni sevaman</h1>
+    <button class="heart-btn small" onclick="go('p3')">
+      <span class="avatar-heart">♥</span>
+      <span>Keyingi asosiy sahifa</span>
+    </button>
+  </section>
+
+  <section class="page" id="p3">
+    <div class="story">
+      <p id="l1">Sen bilan o‘sha tanishgan kunimizni eslaysanmi,</p>
+      <p id="l2">qancha xotiralar o‘tdi,</p>
+      <p id="l3">bu eslashga arziydi,</p>
+      <p id="l4" class="final">seni sevaman.</p>
+    </div>
+  </section>
+
+  <audio id="bgm" loop src="fall-in-love.mp3"></audio>
+
+  <script>
+    function go(id) {
+      const bgm = document.getElementById('bgm');
+      if (bgm && bgm.src) bgm.play().catch(() => {});
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'p3') {
+        ['l1', 'l2', 'l3', 'l4'].forEach((el, i) => {
+          setTimeout(() => document.getElementById(el).classList.add('show'), 350 + i * 850);
+        });
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const h = document.createElement('div');
+      h.className = 'float-heart'; h.textContent = '♥';
+      h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px';
+      h.style.fontSize = (14 + Math.random() * 14) + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1600);
+    });
+  </script>
+</body>
+</html>
